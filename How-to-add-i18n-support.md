@@ -2,7 +2,6 @@
 
 ```javascript
 Alert.error(intl.formatMessage({
-                id: 'Unsupported.file.type',
                 defaultMessage: 'Unsupported File Type.'})
            );
 
@@ -22,7 +21,7 @@ import { FormattedMessage } from 'react-intl';
 .
 
     <Typography variant='display1'>
-        <FormattedMessage id='apis.create.new.api' defaultMessage='APIs - Create New API' />
+        <FormattedMessage defaultMessage='APIs - Create New API' />
     </Typography>
 
 
