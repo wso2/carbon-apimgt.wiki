@@ -1,3 +1,4 @@
+
 - Add internationalization support out side the `render()` method
 
 ```javascript
@@ -26,3 +27,9 @@ import { FormattedMessage } from 'react-intl';
 
 
 ```
+
+
+## Note!
+
+Do Not Update the locale files (i:e [en.json](site/public/locales/en.json)) manually. Files under the `site/public/locales` directory are most probably auto-generated files. 
+We need to address the extension problem though.
