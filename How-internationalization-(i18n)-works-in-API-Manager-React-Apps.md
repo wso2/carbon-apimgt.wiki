@@ -23,14 +23,14 @@ npm run build:prod
 
 # How to add i18n support in code
 
-## ID naming convention
+### ID naming convention
 
 If adding i18n element in publisher, Prefix the `react-intl` id with the path to the source file from 
 ```
 <APIM_PUBLISHER_ROOT>/source/src/app/components/
 ```
 replace the `/` with `.`.
-### For example
+#### For example
 If you are adding a `<FormattedMessage />` to below file.
 
 ```
@@ -46,7 +46,7 @@ use the id as
         defaultMessage='Click to create API' />
 ```
 
-- Add internationalization support outside the `render()` method
+### Add internationalization support outside the `render()` method
 
 ```javascript
 Alert.error(intl.formatMessage({
@@ -59,7 +59,7 @@ Alert.error(intl.formatMessage({
 export default injectIntl(APIDefinition);
 ```
 
-- Add i18n support using <FormattedMessage/> component.
+### Add i18n support using <FormattedMessage/> component.
 
 ```javascript
 import { FormattedMessage } from 'react-intl';
