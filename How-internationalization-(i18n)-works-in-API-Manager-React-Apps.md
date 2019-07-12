@@ -85,7 +85,9 @@ Do Not Update the locale files (i:e [en.json](../blob/master/features/apimgt/org
  directory are most probably auto-generated. 
 We need to address the local extension problem here.
 
-# How to use FormattedMessage inside an option tag of select
+# Troubleshooting guide
+
+## How to use FormattedMessage inside an `<option />` tag of select
 
 ```javascript
 <FormattedMessage
