@@ -84,3 +84,14 @@ Do Not Update the locale files (i:e [en.json](../blob/master/features/apimgt/org
 ```
  directory are most probably auto-generated. 
 We need to address the local extension problem here.
+
+# How to use FormattedMessage inside an option tag of select
+
+```javascript
+<FormattedMessage
+     id='Apis.Details.Configuration.Configuration.access.control.restricted.by.roles'
+     defaultMessage='Restricted by roles'
+>
+     {placeholder => <option value='RESTRICTED'>{placeholder}</option>}
+</FormattedMessage>
+```
