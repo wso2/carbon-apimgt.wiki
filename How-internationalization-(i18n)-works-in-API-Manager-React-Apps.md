@@ -23,7 +23,30 @@ npm run build:prod
 
 # How to add i18n support in code
 
-- Add internationalization support out side the `render()` method
+## ID naming convention
+
+If adding i18n element in publisher, Prefix the `react-intl` id with the path to the source file from 
+```
+<APIM_PUBLISHER_ROOT>/source/src/app/components/
+```
+replace the `/` with `.`.
+### For example
+If you are adding a `<FormattedMessage />` to below file.
+
+```
+<APIM_PUBLISHER_ROOT>/source/src/app/components/Apis/Create/Components/APICreateTopMenu.jsx
+```
+<sub><APIM_PUBLISHER_ROOT> is `/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/`</sub>
+
+use the id as 
+
+```xml
+<FormattedMessage 
+        id='Apis.Create.Components.APICreateTopMenu.click.to.create.api'
+        defaultMessage='Click to create API' />
+```
+
+- Add internationalization support outside the `render()` method
 
 ```javascript
 Alert.error(intl.formatMessage({
