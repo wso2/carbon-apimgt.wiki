@@ -50,6 +50,7 @@ use the id as
 
 ```javascript
 Alert.error(intl.formatMessage({
+                id: 'Apis.Create.Components.APICreateTopMenu.unsupported.file.type',
                 defaultMessage: 'Unsupported File Type.'})
            );
 
