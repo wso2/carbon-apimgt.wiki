@@ -1,15 +1,16 @@
 ## Table of content
 
 - [Libraries in used](#libraries-in-used)
-- [How to generate locale files](#how-to-generate-locale-files)
-- [How to add i18n support in code](#how-to-add-i18n-support-in-code)
+- [Developer guide: How to add i18n support in code](#developer-guide-how-to-add-i18n-support-in-code)
     - [ID naming convention](#id-naming-convention)
       - [Example](#example)
     - [Add internationalization support outside the `render()` method](#add-internationalization-support-outside-the-render-method)
     - [Add i18n support using  component.](#add-i18n-support-using--component)
   - [Note!](#note)
+- [Extracting locale IDs and Messages from source](#extracting-locale-ids-and-messages-from-source)
 - [Troubleshooting guide](#troubleshooting-guide)
   - [How to use FormattedMessage inside an `` tag of select](#how-to-use-formattedmessage-inside-an--tag-of-select)
+
 
 
 # Libraries in used
@@ -18,24 +19,7 @@
 - [extract-react-intl-messages](https://github.com/akameco/extract-react-intl-messages) generating locale files
 - [babel-plugin-react-intl-auto](https://github.com/akameco/babel-plugin-react-intl-auto) Generate react-intl IDs and inject them during the build process to `<FormattedMessage />` component
 
-# How to generate locale files
-
-Run 
-```
-npm run i18n
-```
-to generate default locale (en.json & fr.json) files. We have given `en` as the default language and `defaultMessage`s are in the English language.
-The above command will generate a `fr.json` file with all the IDs , But without any values against them.
-
-You could just rename it to any locale code you wish (i:e es.json, ja.json) and fill the relevant translated text in there.
-
-Production build 
-```
-npm run build:prod
-```
- will regenerate the locale files before the webpack bundling. Since we have configured to run a production build in `mvn install` process, Every maven build will regenerate the locale files.
-
-# How to add i18n support in code
+# Developer guide: How to add i18n support in code
 
 ### ID naming convention
 
@@ -99,6 +83,24 @@ Do Not Update the locale files (i:e [en.json](../blob/master/features/apimgt/org
 ```
  directory are most probably auto-generated. 
 We need to address the local extension problem here.
+
+# Extracting locale IDs and Messages from source
+
+Run 
+```
+npm run i18n
+```
+to generate default locale (en.json & fr.json) files. We have given `en` as the default language and `defaultMessage`s are in the English language.
+The above command will generate a `fr.json` file with all the IDs , But without any values against them.
+
+You could just rename it to any locale code you wish (i:e es.json, ja.json) and fill the relevant translated text in there.
+
+Production build 
+```
+npm run build:prod
+```
+ will regenerate the locale files before the webpack bundling. Since we have configured to run a production build in `mvn install` process, Every maven build will regenerate the locale files.
+
 
 # Troubleshooting guide
 
