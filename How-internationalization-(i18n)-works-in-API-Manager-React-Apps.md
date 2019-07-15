@@ -113,7 +113,19 @@ intl-translate en.json {target_local_code} {api_key}
 
 {target_local_code} = Locale code that you want to convert the source file
 
-{api_key} = Google cloud api key for Translator cloud service
+{api_key} [Optional] = Google cloud api key for Translator cloud service, If not provided, It will use a sandbox API key.
+
+For example:
+
+```
+intl-translate en.json si
+```
+
+This will generate a `<locale_code>.json` file in the locale directory. Now , Change the browser locale to your desired one and see the translated text in the app.
+
+![image](https://user-images.githubusercontent.com/3313885/61214267-15a0d080-a725-11e9-90a5-574e13d78292.png)
+
+![image](https://user-images.githubusercontent.com/3313885/61214274-1b96b180-a725-11e9-85b6-1feebcf95436.png)
 
 
 # Troubleshooting guide
