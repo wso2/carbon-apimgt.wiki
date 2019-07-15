@@ -8,8 +8,10 @@
     - [Add i18n support using  component.](#add-i18n-support-using--component)
   - [Note!](#note)
 - [Extracting locale IDs and Messages from source](#extracting-locale-ids-and-messages-from-source)
+- [How to add a new language file (For the testing purpose)](#how-to-add-a-new-language-file-for-the-testing-purpose)
 - [Troubleshooting guide](#troubleshooting-guide)
   - [How to use FormattedMessage inside an `` tag of select](#how-to-use-formattedmessage-inside-an--tag-of-select)
+
 
 
 
