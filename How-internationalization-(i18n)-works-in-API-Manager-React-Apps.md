@@ -101,6 +101,20 @@ npm run build:prod
 ```
  will regenerate the locale files before the webpack bundling. Since we have configured to run a production build in `mvn install` process, Every maven build will regenerate the locale files.
 
+# How to add a new language file (For the testing purpose)
+
+You can add a new language file using the default English language file( [en.json](../blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/site/public/locales/en.json) ) by converting it using [`react-intl-auto-translate`](https://github.com/tmkasun/react-intl-auto-translate) tool.
+Install the tool as the instruction given in the instruction.
+Goto [locales](../blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/site/public/locales/) directory and run the following command.
+
+```
+intl-translate en.json {target_local_code} {api_key}
+```
+
+{target_local_code} = Locale code that you want to convert the source file
+
+{api_key} = Google cloud api key for Translator cloud service
+
 
 # Troubleshooting guide
 
