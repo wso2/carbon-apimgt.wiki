@@ -128,6 +128,23 @@ This will generate a `<locale_code>.json` file in the locale directory. Now , Ch
 
 ![image](https://user-images.githubusercontent.com/3313885/61214274-1b96b180-a725-11e9-85b6-1feebcf95436.png)
 
+### Note
+
+Currently , React-intl auto translator does not ignore the placeholder text values in messages.
+i:e 
+
+```
+<FormattedMessage
+  id="app.greeting"
+  description="Greeting to welcome the user to the app"
+  defaultMessage="Hello, {name}!"
+  values={{
+    name: <b>Eric</b>,
+  }}
+/>
+```
+
+in the above code. `"Hello, {name}!" will be blindly translated to the target language.
 
 # Troubleshooting guide
 
