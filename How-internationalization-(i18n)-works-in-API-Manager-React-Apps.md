@@ -1,3 +1,15 @@
+# Table of content
+- [How to generate locale files](#how-to-generate-locale-files)
+- [How to add i18n support in code](#how-to-add-i18n-support-in-code)
+    - [ID naming convention](#id-naming-convention)
+      - [Example](#Example)
+    - [Add internationalization support outside the `render()` method](#add-internationalization-support-outside-the-render-method)
+    - [Add i18n support using  component.](#add-i18n-support-using--component)
+  - [Note!](#note)
+- [Troubleshooting guide](#troubleshooting-guide)
+  - [How to use FormattedMessage inside an `` tag of select](#how-to-use-formattedmessage-inside-an--tag-of-select)
+
+
 Libraries in used:
 
 - [react-intl](https://github.com/formatjs/react-intl) i18n library for managing locales
@@ -30,7 +42,7 @@ If adding i18n element in publisher, Prefix the `react-intl` id with the path to
 <APIM_PUBLISHER_ROOT>/source/src/app/components/
 ```
 replace the `/` with `.`.
-#### For example
+#### Example
 If you are adding a `<FormattedMessage />` to below file.
 
 ```
