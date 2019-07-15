@@ -1,5 +1,6 @@
 ## Table of content
-- [Libraries in used:](#libraries-in-used)
+
+- [Libraries in used](#libraries-in-used)
 - [How to generate locale files](#how-to-generate-locale-files)
 - [How to add i18n support in code](#how-to-add-i18n-support-in-code)
     - [ID naming convention](#id-naming-convention)
@@ -11,8 +12,7 @@
   - [How to use FormattedMessage inside an `` tag of select](#how-to-use-formattedmessage-inside-an--tag-of-select)
 
 
-
-# Libraries in used:
+# Libraries in used
 
 - [react-intl](https://github.com/formatjs/react-intl) i18n library for managing locales
 - [extract-react-intl-messages](https://github.com/akameco/extract-react-intl-messages) generating locale files
