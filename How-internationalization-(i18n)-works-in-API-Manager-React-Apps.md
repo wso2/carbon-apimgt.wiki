@@ -19,7 +19,6 @@
 
 - [react-intl](https://github.com/formatjs/react-intl) i18n library for managing locales
 - [extract-react-intl-messages](https://github.com/akameco/extract-react-intl-messages) generating locale files
-- [babel-plugin-react-intl-auto](https://github.com/akameco/babel-plugin-react-intl-auto) Generate react-intl IDs and inject them during the build process to `<FormattedMessage />` component
 
 # Developer guide: How to add i18n support in code
 
