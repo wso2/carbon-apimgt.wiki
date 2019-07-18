@@ -1,6 +1,6 @@
 ## Overview
 
-In APIM 3.0.0 onwards, the format of defining REST API examples is changed. Instead of using inline samples using `x-wso2-request`, `x-wso2-response` elements, the examples are decomposed from the main swagger and added as separate files. The files are linked to the OpenAPI definition with `x-example` element with the relative path of the example files.
+In APIM 3.0.0 onwards, the format of defining REST API examples is changed. Instead of using inline samples using `x-wso2-request`, `x-wso2-response` elements, the examples are decomposed from the main swagger and added as separate files. The files are linked to the OpenAPI definition with `x-examples` extension with the relative path of the example files.
 
 The approach has below advantages:
 
