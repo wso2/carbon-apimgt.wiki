@@ -116,7 +116,7 @@ Use the relative path of the example file with `x-examples` extension.
 
 3. Build the REST API component to generate documentation
 
-Do an 'mvn clean install' in the REST API component. This will generate documentation in the `/docs` in the `carbon-apimgt` root location with the new example you added.
+Do an `mvn clean install` in the REST API component. This will generate documentation in the `docs` folder in the `carbon-apimgt` root location with the new example you added.
 
 
 
