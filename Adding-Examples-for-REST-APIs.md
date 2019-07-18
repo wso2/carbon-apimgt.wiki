@@ -2,7 +2,7 @@
 
 In APIM 3.0.0 onwards, the format of defining REST API examples is changed. Instead of using inline samples using `x-wso2-request`, `x-wso2-response` elements, the examples are decomposed from the main swagger and added as separate files. The files are linked to the OpenAPI definition with `x-example` element with the relative path of the example files.
 
-### Advantages:
+The approach has below advantages:
 
 1. Avoid making the REST API definition unnecessarily longer due to examples.
 2. Supporting multiple examples per operation.
@@ -29,49 +29,34 @@ Add a file (with a folder if necessary) to include the examples.
 2. Example file structure
 
 ```
-- id: getAllAPIsSimple
+- id: [ id of the 1st example.]
   request:
-    method: GET
-    url: https://localhost:9443/api/am/publisher/v1.0/apis
+    method: [ request method ]
+    url: [ request url ]
     headers: |
-      Authorization: Bearer ae4eae22-3f65-387b-a171-d37eaa366fa8
+      [ request headers ]
   response:
     status:
-      code: 200
-      msg: OK
+      code: [ response status code ]
+      msg: [ response status message ]
     headers: |
-      Content-Type: application/json
+      [ response headers ]
     body:
-      {
-        "count": 1,
-        "list": [
-        {
-          "id": "ae4eae22-3f65-387b-2323-d37eaa366fa8",
-          "name": "CalculatorAPI",
-          "description": "A calculator API that supports basic operations",
-          "context": "CalculatorAPI",
-          "version": "1.0.0",
-          "provider": "admin",
-          "lifeCycleStatus": "CREATED",
-          "workflowStatus": "APPROVED",
-          "hasThumbnail": true,
-          "securityScheme": [
-            "oauth2"
-          ]
-        }
-        ],
-        "pagination": {
-          "offset": 0,
-          "limit": 1,
-          "total": 1,
-          "next": "",
-          "previous": ""
-        }
-      }
+      [ response body ]
+
+- id: [ id of the 2nd example.]
+  request:
+    method: ...
+    url: ...
+    headers: |
+      ...
+  response:
+      ...
 ```
 
 **Note:** 
 
+* Every example is an array item. Note the starting `-`.
 * `headers` element is a multiline string. Not an array.
 * Use a unique `id` to represent the example. It needs to be unique with the examples defined in the same file. `id` can be used to retrieve the example when writing React unit tests. For more information see: [Mocking REST APIs for React Unit Tests](https://github.com/wso2/carbon-apimgt/wiki/Mocking-REST-APIs-for-React-Unit-Tests)
 
