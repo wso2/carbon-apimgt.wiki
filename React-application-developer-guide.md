@@ -1,3 +1,7 @@
+### Prerequisites
+You should have NPM (minimum 5.6.0) and Node.js (minimum 8.9) installed.
+
+
 ### Accessibility
 We should follow the guidelines given in [following standard](https://www.w3.org/TR/wai-aria-practices/) documentation. It also contains a set of examples for checkout. [React documentation](https://reactjs.org/docs/accessibility.html) also contains some examples for implementing web accessibility support using React JSX syntax.
 
