@@ -1,5 +1,5 @@
 ### Prerequisites
-You should have NPM (minimum 5.6.0) and Node.js (minimum 8.9) installed.
+You should have NPM (minimum 5.6.0) and [Node.js](https://nodejs.org/en/download/) (minimum 8.9) installed.
 
 
 ### Accessibility
