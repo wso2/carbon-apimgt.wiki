@@ -1,6 +1,9 @@
 ### Prerequisites
-You should have NPM (minimum 5.6.0) and [Node.js](https://nodejs.org/en/download/) (minimum 8.9) installed.
+You should have NPM (minimum 5.7.0) and [Node.js](https://nodejs.org/en/download/) (minimum 8.9) installed.
 
+### Extending or modifying a React applications
+
+#### Extention model
 
 ### Accessibility
 We should follow the guidelines given in [following standard](https://www.w3.org/TR/wai-aria-practices/) documentation. It also contains a set of examples for checkout. [React documentation](https://reactjs.org/docs/accessibility.html) also contains some examples for implementing web accessibility support using React JSX syntax.
