@@ -1,7 +1,10 @@
 Welcome to the WSO2 API Manager Developer Guide
 
-* [How internationalization (i18n) works in API Manager React Apps](https://github.com/wso2/carbon-apimgt/wiki/How-internationalization-(i18n)-works-in-API-Manager-React-Apps)
 * [React application developer guide](https://github.com/wso2/carbon-apimgt/wiki/React-application-developer-guide)
+* [How internationalization (i18n) works in API Manager React Apps](https://github.com/wso2/carbon-apimgt/wiki/How-internationalization-(i18n)-works-in-API-Manager-React-Apps)
+* Test implementation
+  * [Integration tests](https://github.com/wso2/product-apim/blob/master/modules/integration/tests-integration/tests-backend/src/test/resources/jest-integration-tests/README.md)
+  * [Unit tests](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/source/Tests/README.md)
 * [Adding Examples for REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Adding-Examples-for-REST-APIs)
 * REST API Documentation Links:
    * [Publisher REST API](https://wso2.github.io/carbon-apimgt/apidocs/publisher/v1/)
