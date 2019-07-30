@@ -119,6 +119,84 @@ Use the relative path of the example file with `x-examples` extension.
 Do an `mvn clean install` in the REST API component. This will generate documentation in the `docs` folder in the `carbon-apimgt` root location with the new example you added.
 
 
+## Adding Raw Examples
+
+There are some cases that we cannot add requests and responses in the structured format. For example, let's say you need to add examples for an API which does a `multipart/form-data` request. In such cases, we can add examples in raw format using `rawRequest` and `rawResponse` fields. Also, make sure add `curl` element with a sample request. 
+**Note:** In the earlier case, we did not add the `curl` element as the curl can be automatically generated from the structured `request` element. But we can always add a `curl` element there too if we need to override it. Those generated fields are available in the generated REST API documentation.
+
+### Example:
+
+```
+- title: Using a Valid OpenAPI Definition
+  rawRequest: |
+    POST https://localhost:9443/api/am/publisher/v1.0/apis/validate-openapi?returnContent=true HTTP/1.1
+    Content-Type: multipart/form-data; boundary="----=_Part_0_771605626.1563876237955"
+    Authorization: Bearer 031cf7d6-4f49-3089-a164-5289b171203a
+    Content-Length: 1504
+    ------=_Part_0_771605626.1563876237955
+    Content-Type: application/octet-stream; name=swagger2-sample.1.0.0.yaml
+    Content-Transfer-Encoding: binary
+    Content-Disposition: form-data; name="file"; filename="swagger2-sample.1.0.0.yaml"
+    paths:
+      /menu:
+        patch:
+          x-auth-type: "Application & Application User"
+          responses:
+            200:
+              description: "OK"
+          x-throttling-tier: "Unlimited"
+        post:
+          x-auth-type: "Application & Application User"
+          responses:
+            200:
+              description: "OK"
+          x-throttling-tier: "Unlimited"
+        get:
+          x-auth-type: "Application & Application User"
+          responses:
+            200:
+              description: "OK"
+          x-throttling-tier: "Unlimited"
+        delete:
+          x-auth-type: "Application & Application User"
+          responses:
+            200:
+              description: "OK"
+          x-throttling-tier: "Unlimited"
+        put:
+          x-auth-type: "Application & Application User"
+          responses:
+            200:
+              description: "OK"
+          x-throttling-tier: "Unlimited"
+    securityDefinitions:
+      default:
+        tokenUrl: "https://test.com"
+        type: "oauth2"
+        flow: "password"
+    swagger: "2.0"
+    x-wso2-security:
+      apim:
+        x-wso2-scopes: []
+    info:
+      title: "sample"
+      version: "1.0.0"
+    ------=_Part_0_771605626.1563876237955--
+  curl: |
+    curl -k -H "Authorization: Bearer 031cf7d6-4f49-3089-a164-5289b171203a" -F file=@petstore.v3.yaml  -X POST https://localhost:9443/api/am/publisher/v1.0/apis/validate-openapi?returnContent=true
+  rawResponse: |
+    HTTP/1.1 200 OK
+    Date: Tue, 23 Jul 2019 10:04:01 GMT
+    Content-Type: application/json
+    Transfer-Encoding: chunked
+    {
+      "isValid" : true,
+      "content" : "  paths: \n    /menu: \n      patch: \n        x-auth-type: \"Application & Application User\"\n        responses: \n          200: \n            description: \"OK\"\n        x-throttling-tier: \"Unlimited\"\n      post: \n        x-auth-type: \"Application & Application User\"\n        responses: \n          200: \n            description: \"OK\"\n        x-throttling-tier: \"Unlimited\"\n      get: \n        x-auth-type: \"Application & Application User\"\n        responses: \n          200: \n            description: \"OK\"\n        x-throttling-tier: \"Unlimited\"\n      delete: \n        x-auth-type: \"Application & Application User\"\n        responses: \n          200: \n            description: \"OK\"\n        x-throttling-tier: \"Unlimited\"\n      put: \n        x-auth-type: \"Application & Application User\"\n        responses: \n          200: \n            description: \"OK\"\n        x-throttling-tier: \"Unlimited\"\n  securityDefinitions: \n    default: \n      tokenUrl: \"https://test.com\"\n      type: \"oauth2\"\n      flow: \"password\"\n  swagger: \"2.0\"\n  x-wso2-security: \n    apim: \n      x-wso2-scopes: []\n  info: \n    title: \"sample\"\n    version: \"1.0.0\"\n",
+      "errors" : [ ]
+    }
+
+```
+
 
 
 
