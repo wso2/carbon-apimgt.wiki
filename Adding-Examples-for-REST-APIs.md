@@ -11,7 +11,8 @@ The approach has below advantages:
 ### Example File Structure 
 
 ```
-- id: [ id of the 1st example.]
+- title: [ title of the 1st example ]
+  id: [ id of the 1st example.]
   request:
     method: [ request method ]
     url: [ request url ]
@@ -26,7 +27,8 @@ The approach has below advantages:
     body:
       [ response body ]
 
-- id: [ id of the 2nd example.]
+- title: [ title of the 2nd example ]
+  id: [ id of the 2nd example.]
   request:
     method: ...
     url: ...
@@ -62,7 +64,8 @@ Eg: `apis/apis_get.yaml`
 ![image](https://user-images.githubusercontent.com/1591316/61422053-8d3e4d80-a927-11e9-997d-8073d59db1d5.png)
 
 ```
-- id: getAllAPIsSimple
+- title: Get All APIs
+  id: getAllAPIsSimple
   request:
     method: GET
     url: https://localhost:9443/api/am/publisher/v1.0/apis
