@@ -122,6 +122,7 @@ Do an `mvn clean install` in the REST API component. This will generate document
 ## Adding Raw Examples
 
 There are some cases that we cannot add requests and responses in the structured format. For example, let's say you need to add examples for an API which does a `multipart/form-data` request. In such cases, we can add examples in raw format using `rawRequest` and `rawResponse` fields. Also, make sure add `curl` element with a sample request. 
+
 **Note:** In the earlier case, we did not add the `curl` element as the curl can be automatically generated from the structured `request` element. But we can always add a `curl` element there too if we need to override it. Those generated fields are available in the generated REST API documentation.
 
 ### Example:
