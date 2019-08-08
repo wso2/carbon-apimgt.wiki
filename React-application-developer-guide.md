@@ -1,5 +1,5 @@
 ### Prerequisites
-You should have NPM (minimum 5.7.0) and [Node.js](https://nodejs.org/en/download/) (minimum 8.9) installed.
+You should have NPM (minimum 6.4.0) and [Node.js](https://nodejs.org/en/download/) (minimum 8.12.0) installed.
 
 ### Extending or modifying a React applications
 
