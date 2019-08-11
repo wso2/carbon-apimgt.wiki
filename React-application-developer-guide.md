@@ -1,3 +1,13 @@
+## Table of content
+
+- [Prerequisites](#Prerequisites)
+- [Extending or modifying a React applications](#Extending-or-modifying-a-React-applications)
+  - [Extention model](#Extention-model)
+- [Accessibility](#Accessibility)
+- [Internationalisation (I18n)](Internationalisation-(I18n))
+
+
+
 ### Prerequisites
 You should have NPM (minimum 5.7.0) and [Node.js](https://nodejs.org/en/download/) (minimum 8.12.0) installed.
 
@@ -11,9 +21,19 @@ We should follow the guidelines given in [following standard](https://www.w3.org
 
 ### Internationalisation (I18n)
 
+Checkout the i18n wiki page for more information
+
 ### Props validation
 
 Please add props validation for nested objects as well. Otherwise, we will never be able to bump [this plugin version](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/package.json#L89)
+
+### User experience design
+When placing an `Action` and `Cancel` button pair
+i:e
+
+![image](https://user-images.githubusercontent.com/3313885/62836829-f85c1500-bc84-11e9-8bf5-be9997bfed6e.png)
+
+Place the `Action` to the left of the `Cancel` button.
 
 ## Troubleshoot guide
 
