@@ -1,4 +1,6 @@
-Welcome to the WSO2 API Manager Developer Guide
+Welcome to the WSO2 API Manager Developer Guide.
+
+<sub>These pages are intended for API Manager developers (Mostly UI), If you are looking for `How to do X`, Checkout our [documentation page](https://docs.wso2.com/display/AM300)<sub>
 
 * [React application developer guide](https://github.com/wso2/carbon-apimgt/wiki/React-application-developer-guide)
 * [How internationalization (i18n) works in API Manager React Apps](https://github.com/wso2/carbon-apimgt/wiki/How-internationalization-(i18n)-works-in-API-Manager-React-Apps)
