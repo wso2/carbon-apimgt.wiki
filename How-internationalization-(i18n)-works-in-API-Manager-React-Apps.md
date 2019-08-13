@@ -1,6 +1,6 @@
 ## Table of content
 
-- [Libraries in used](#libraries-in-used)
+- [Libraries in use](#libraries-in-use)
 - [Developer guide: How to add i18n support in code](#developer-guide-how-to-add-i18n-support-in-code)
     - [ID naming convention](#id-naming-convention)
       - [Example](#example)
@@ -15,7 +15,7 @@
 
 
 
-# Libraries in used
+# Libraries in use
 
 - [react-intl](https://github.com/formatjs/react-intl) i18n library for managing locales
 - [extract-react-intl-messages](https://github.com/akameco/extract-react-intl-messages) generating locale files
@@ -75,6 +75,9 @@ import { FormattedMessage } from 'react-intl';
 
 ```
 
+### Using `useIntl` hook
+
+If you prefer using hooks to get the `formatMessage` method, Use the [`useIntl`](https://github.com/formatjs/react-intl/blob/master/docs/API.md#useintl-hook) hook for that.
 
 ## Note!
 
