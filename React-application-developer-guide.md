@@ -4,8 +4,8 @@
 - [Extending or modifying a React applications](#Extending-or-modifying-a-React-applications)
   - [Extention model](#Extention-model)
 - [Accessibility](#Accessibility)
-- [Internationalisation (I18n)](Internationalisation-(I18n))
-- [Troubleshoot guide](Troubleshoot-guide)
+- [Internationalisation (I18n)](#Internationalisation-(I18n))
+- [Troubleshoot guide](#Troubleshoot-guide)
 
 
 ### Prerequisites
