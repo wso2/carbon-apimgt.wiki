@@ -39,7 +39,7 @@ Place the `Action` to the left of the `Cancel` button.
 
 ### No page content, Only page load animation and no errors in console either.
 
-Most probably you would have missed a class or function export in somewhere in the code. This is a [known issue]( https://github.com/wso2/product-apim/issues/2063) and will be fixed in a later release. If you couldn't figureout where is the issue, You can temporally change the render element in [here](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/source/src/Publisher.jsx#L179) to directly imported `ProtectedApp` component.
+Most probably you would have missed a class or function export in somewhere in the code. This is a [known issue]( https://github.com/wso2/product-apim/issues/5295) and will be fixed in a later release. If you couldn't figure out where is the issue, You can temporally change the render element in [here](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/source/src/Publisher.jsx#L179) to directly imported `ProtectedApp` component.
 For example, use the following import in [Publisher.jsx](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/source/src/Publisher.jsx) 
 
 ```javascript
