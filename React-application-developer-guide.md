@@ -5,7 +5,7 @@
   - [Extention model](#Extention-model)
 - [Accessibility](#Accessibility)
 - [Internationalisation (I18n)](Internationalisation-(I18n))
-
+- [Troubleshoot guide](Troubleshoot-guide)
 
 
 ### Prerequisites
