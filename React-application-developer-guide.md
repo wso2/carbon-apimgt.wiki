@@ -60,5 +60,5 @@ and change the below line
 Save the changes and run a dev build
 ```bash
 npm run build:dev
-``
+```
 Now you will able to see the actual exception which breaks the page load.
