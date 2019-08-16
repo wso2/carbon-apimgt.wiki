@@ -21,7 +21,14 @@ Unit test for each app is located inside the individual apps.
 and new UI Integration tests are located in [wso2/product-apim](https://github.com/wso2/product-apim/tree/master/modules/integration/tests-integration/tests-backend/src/test/resources/jest-integration-tests)
 
 ### Building the UI(SPA) applications
-We have two build options 
+We have two [build options](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/package.json#L9-L10) 
+1. Development build `npm run build:dev`
+2. Production build `npm run build:prod`
+
+Development build: Provide continues building support and skip es-lint validations, This build is intended to be used in development environments. We have skipped the es-lint validations in this build because most of the IDEAs nowadays support linting through plugins.
+
+Production builds: This build will simply pass the webpack production environment parameter and avoid putting verbose output. Webpack production build will be followed by `npm run i18n` command to generate the default locale (`en.json`) file.
+
 ### Extending or modifying a React applications
 
 #### Extention model
