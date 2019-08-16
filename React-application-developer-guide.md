@@ -7,7 +7,7 @@
 - [Internationalisation (I18n)](#Internationalisation-(I18n))
 - [Troubleshoot guide](#Troubleshoot-guide)
 
-##### <su>*<sup> Note: Although most of the examples given here point to APIM Publisher application, the same method should be applied/used in APIM Store application as well. If you see contradictory behavior in Publisher and Store apps, This could be a bug. Please report it in [Github issues](https://github.com/wso2/product-apim/issues/new)
+###### <sup>*</sup> Note: Although most of the examples given here point to APIM Publisher application, the same method should be applied/used in APIM Store application as well. If you see contradictory behavior in Publisher and Store apps, This could be a bug. Please report it in [Github issues](https://github.com/wso2/product-apim/issues/new)
 
 ### Prerequisites
 You should have NPM (minimum 5.7.0) and [Node.js](https://nodejs.org/en/download/) (minimum 8.12.0) installed.
