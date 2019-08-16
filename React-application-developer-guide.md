@@ -12,6 +12,14 @@
 ### Prerequisites
 You should have NPM (minimum 5.7.0) and [Node.js](https://nodejs.org/en/download/) (minimum 8.12.0) installed.
 
+### Source
+All the UI apps reside in [wso2/carbon-apimgt](https://github.com/wso2/carbon-apimgt/) repository.
+* [Publisher UI App](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.store.feature/src/main/resources/publisher-new/)
+* [Store UI App](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.store.feature/src/main/resources/store-new/)
+
+Unit test for each app is located inside the individual apps.
+and new UI Integration tests are located in [wso2/product-apim](https://github.com/wso2/product-apim/tree/master/modules/integration/tests-integration/tests-backend/src/test/resources/jest-integration-tests)
+
 ### Building the UI(SPA) applications
 We have two build options 
 ### Extending or modifying a React applications
