@@ -62,3 +62,36 @@ Save the changes and run a dev build
 npm run build:dev
 ```
 Now you will able to see the actual exception which breaks the page load.
+
+### Production build fails with in
+
+`npm run build:prod`
+
+
+```bash
+> wso2_apim_publisher@3.0.0 i18n /Users/tmkasun/Documents/wso2/dev/products/apim/carbon-apimgt-forked/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/p
+ublisher-new
+> extract-messages -l=en,fr -o site/public/locales/ -d en --extractFromFormatMessageCall --flat 'source/src/app/**/*.jsx'
+
+SyntaxError: /Users/tmkasun/Documents/wso2/dev/products/apim/carbon-apimgt-forked/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/source/
+src/app/components/Apis/Details/Resources/Resources.jsx: [React Intl] Duplicate message id: "Apis.Details.Resources.Resources.assign.advanced.throttling.perApi", but the `descript
+ion` and/or `defaultMessage` are different.
+  676 |                                             defaultMessage: 'Apply per API',
+  677 |                                         })} />
+> 678 |                                         <FormControlLabel value="perResource" control={<Radio />} label={intl.formatMessage({
+      |                                                                                                                             ^
+  679 |                                             id: 'Apis.Details.Resources.Resources.assign.advanced.throttling.perApi',
+  680 |                                             defaultMessage: 'Apply per Resource',
+  681 |                                         })} />
+    at File.buildCodeFrameError (/Users/tmkasun/Documents/wso2/dev/products/apim/carbon-apimgt-forked/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/p
+ublisher-new/node_modules/@babel/core/lib/transformation/file/file.js:261:12)
+    at NodePath.buildCodeFrameError (/Users/tmkasun/Documents/wso2/dev/products/apim/carbon-apimgt-forked/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resourc
+es/publisher-new/node_modules/@babel/traverse/lib/path/index.js:157:21)
+    at storeMessage (/Users/tmkasun/Documents/wso2/dev/products/apim/carbon-apimgt-forked/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new
+/node_modules/babel-plugin-react-intl/dist/index.js:125:24)
+    at processMessageObject (/Users/tmkasun/Documents/wso2/dev/products/apim/carbon-apimgt-forked/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publi
+sher-new/node_modules/babel-plugin-react-intl/dist/index.js:297:21)
+    at PluginPass.CallExpression (/Users/tmkasun/Documents/wso2/dev/products/apim/carbon-apimgt-forked/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/node_modules/babel-plugin-react-intl/dist/index.js:323:25)
+    at newFn (/Users/tmkasun/Documents/wso2/dev/products/apim/carbon-apimgt-forked/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/node_modules/@babel/traverse/lib/visitors.js:193:21)
+    at NodePath._call (/Users/tmkasun/Documents/wso2/dev/products/apim/carbon-apimgt-forked/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-n
+```
