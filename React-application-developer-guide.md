@@ -81,10 +81,9 @@ npm run build:dev
 ```
 Now you will able to see the actual exception which breaks the page load.
 
-### Production build fails with in
+### Production build fails while extracting i18n messages
 
-`npm run build:prod`
-
+By default, production build command will generate the i18n locale file too. If you get an error like below, It means you have duplicate `ids` in `<FormattedMessage/>` components.
 
 ```bash
 > wso2_apim_publisher@3.0.0 i18n /Users/tmkasun/Documents/wso2/dev/products/apim/carbon-apimgt-forked/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/p
@@ -113,3 +112,5 @@ sher-new/node_modules/babel-plugin-react-intl/dist/index.js:297:21)
     at newFn (/Users/tmkasun/Documents/wso2/dev/products/apim/carbon-apimgt-forked/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/node_modules/@babel/traverse/lib/visitors.js:193:21)
     at NodePath._call (/Users/tmkasun/Documents/wso2/dev/products/apim/carbon-apimgt-forked/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-n
 ```
+
+Fix the duplicate ids and re-run the build to solve the issue. Always check for your id given in `<FormattedMessage/>` component in the generated locale file `en.json` to make sure that it has extracted the `react-i18n` id and `defaultMessage` correctly
