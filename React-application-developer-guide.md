@@ -10,7 +10,7 @@
 ###### <sup><b>*</b></sup> Note: Although most of the examples given here point to APIM Publisher application, the same method should be applied/used in APIM Store application as well. If you see contradictory behavior in Publisher and Store apps, This could be a bug. Please report it in [Github issues](https://github.com/wso2/product-apim/issues/new)
 
 ### Prerequisites
-You should have NPM (minimum 5.7.0) and [Node.js](https://nodejs.org/en/download/) (minimum 8.12.0) installed.
+You should have NPM (minimum 5.7.0) and [Node.js](https://nodejs.org/en/download/) (minimum 8.12.0) installed.You can use [`nvm`](https://github.com/nvm-sh/nvm) to install NodeJs and npm tools.
 
 ### Source
 All the UI apps reside in [wso2/carbon-apimgt](https://github.com/wso2/carbon-apimgt/) repository.
@@ -19,6 +19,12 @@ All the UI apps reside in [wso2/carbon-apimgt](https://github.com/wso2/carbon-ap
 
 Unit test for each app is located inside the individual apps.
 and new UI Integration tests are located in [wso2/product-apim](https://github.com/wso2/product-apim/tree/master/modules/integration/tests-integration/tests-backend/src/test/resources/jest-integration-tests)
+
+### Building the product from source
+
+1. build [carbon-kernel](https://github.com/wso2/carbon-kernel)
+2. build [carbon-apimgt](https://github.com/wso2/carbon-apimgt)
+3. build [product-apim](https://github.com/wso2/product-apim)
 
 ### Building the UI(SPA) applications
 We have two [build options](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/package.json#L9-L10) 
