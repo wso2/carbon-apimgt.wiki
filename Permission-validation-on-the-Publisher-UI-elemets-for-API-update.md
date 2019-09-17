@@ -16,6 +16,10 @@ e.g. API description related TextField
 ```
 As above the value of "disabled" property is set by calling isRestricted(..) function defined in [AuthManager.js](https://github.com/wso2/carbon-apimgt/blob/f3b4e5ac132be93213ea71c467d156aaa91ec191/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/source/src/app/data/AuthManager.js#L195-L211)
 
+**Arguments passed to the isCreated() function**
+
+1- Scopes permitted to update the field
+
 So in the above example, only the users having "apim:api_create" scope can update the field. For others, the field will be disabled.
 
 If a field needs to be allowed to edit for both 'publisher', 'creator' roles. the arguments has to be passed as below.
