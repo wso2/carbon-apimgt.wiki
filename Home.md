@@ -11,3 +11,4 @@ Welcome to the WSO2 API Manager Developer Guide.
 * REST API Documentation Links:
    * [Publisher REST API](https://wso2.github.io/carbon-apimgt/apidocs/publisher/v1/)
    * [Store REST API](https://wso2.github.io/carbon-apimgt/apidocs/store/v1/)
+* [Permission validation on the Publisher UI elemets for API update](https://github.com/wso2/carbon-apimgt/wiki/Permission-validation-on-the-Publisher-UI-elemets-for-API-update)
