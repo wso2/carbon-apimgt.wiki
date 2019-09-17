@@ -12,20 +12,25 @@ e.g. API description related TextField
 ```javascript
  <TextField
        id='outlined-multiline-static'
+       label='Description'
        ...
        disabled={isRestricted(['apim:api_create'], api)}
  />
 ```
+Disabled view: 
+
+<img width="485" alt="image" src="https://user-images.githubusercontent.com/2484781/65031807-8f407f00-d95f-11e9-86f4-1268d8c1b093.png">
 
 ### 2. Conditional rendering 
 
 Input elements can be rendered conditionally if the element is not required to be displayed to some users or Links not needed to set a "to-target"
-e.g.
-i)
+
+e.g. 1 :
+
 ```javascript
         <Link to={!isRestricted(['apim:api_create'], api) && url}>
 ```
-ii)
+e.g. 2 :
 ```javascript
    {isRestricted(['apim:api_create'], api) && (
                         <Grid item>
