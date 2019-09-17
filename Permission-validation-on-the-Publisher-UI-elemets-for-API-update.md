@@ -106,7 +106,7 @@ getting api via useContext
 import { withAPI } from 'AppComponents/Apis/Details/components/ApiContext';
 ```
 
-Permission Model - Intro
+## Permission Model - Key
 
 Publisher users are allowed to update the below fields.
 	•	Visibility on store 
