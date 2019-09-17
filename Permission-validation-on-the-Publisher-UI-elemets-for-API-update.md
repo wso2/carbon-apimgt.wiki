@@ -1,4 +1,4 @@
-This is required for [task](https://github.com/wso2/product-apim/issues/5471) for UX layer validation for Publisher-creator (role-wise) separation of API update operations. 
+This is required for the [task](https://github.com/wso2/product-apim/issues/5471) of UX layer validation for Publisher-creator (role-wise) separation of API update operations. 
 
 Simply some fields of API are allowed to be updated by api-creator (role) users and not allowed to be updated by api-publisher (role) users. The REST api level validation is already added by [1] and UX level validation has to be done as below.
 
