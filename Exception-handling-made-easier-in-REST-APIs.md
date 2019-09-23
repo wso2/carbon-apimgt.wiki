@@ -122,7 +122,7 @@ An ExceptionCode gets 4 parameters:
 ```
 
 **Note:** 
-You can use ExceptionCodes.from() method to pass the templated parameters defined in the ExceptionCode. Otherwise, just pass the ExceptionCode to the APIManagementException instance. 
+You can use `ExceptionCodes.from()` method to pass the templated parameters defined in the ExceptionCode. Otherwise, just pass the ExceptionCode to the APIManagementException instance. 
 eg: `throw new APIManagementException("Error message to log", ExceptionCodes.EXCEPTION_CODE_FOR_ERROR)`
 
 3. Throw the Exception to the upper layer from the REST API implementation.
