@@ -1,4 +1,4 @@
-Handling errors are xx in almost any scenario. An important task we should consider is to let the client know what when wrong and give him/her a direction to solve the issue. So, from the implementation PoV for any feature, it is an important task to think where the errors would come and propagate the errors to the client in a proper manner. 
+Handling errors are essential in almost any scenario. An important task we should consider is to let the client know what when wrong and give him/her a direction to solve the issue. So, from the implementation PoV for any feature, it is an important task to think where the errors would come and propagate the errors to the client in a proper manner. 
 
 In this wiki, we are discussing an easier way to do it after solving a few problems we had earlier.
 
@@ -74,8 +74,43 @@ This becomes a bit ugly and a repetitive task.
 
 Now we have a straightforward, clean, easy and a less repetitive way to solve this.
 
-1. Define an `ExceptionCode` here which clearly describe the error.
+Consider the below simple scenario.
 
+1. The user creates a normal REST API: `POST /apis` 
+2. Tries to download its WSDL. `GET /apis/{id}/wsdl`
 
+But, there is no WSDL present in the API so we need to provide an error to the user. But, if we are **not** writing any specific code to validate this case specifically, we only detect this at the core implementation layer when trying to fetch the WSDL from the registry and we figure out that the WSDL doesn't exist.
+
+```java
+                if (registry.resourceExists(wsdlResourcePath)) {
+                    Resource resource = registry.get(wsdlResourcePath);
+                    return new ResourceFile(resource.getContentStream(), resource.getMediaType());
+                } else {
+                    // handle the exception
+                }
+```
+
+### Procedure
+
+1. Define an `ExceptionCode` in [`ExceptionCodes.java`](https://github.com/wso2/carbon-apimgt/blob/master/components/apimgt/org.wso2.carbon.apimgt.api/src/main/java/org/wso2/carbon/apimgt/api/ExceptionCodes.java) in a way that clearly describes the error.
+
+```java
+    //WSDL related codes
+    ...
+    NO_WSDL_AVAILABLE_FOR_API(900684, "WSDL Not Found", 404, "No WSDL Available for the API %s:%s"),
+```
+
+2. Create an exception with the above code and throw to the upper layers.
+
+```java
+       if (registry.resourceExists(wsdlResourcePath)) {
+           Resource resource = registry.get(wsdlResourcePath);
+           return new ResourceFile(resource.getContentStream(), resource.getMediaType());
+       } else {
+           throw new APIManagementException("No WSDL found for the API: " + apiId,
+               ExceptionCodes.from(ExceptionCodes.NO_WSDL_AVAILABLE_FOR_API, apiId.getApiName(),
+                    apiId.getVersion()));
+       }
+```
 
 
