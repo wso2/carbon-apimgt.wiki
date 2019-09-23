@@ -142,6 +142,8 @@ eg: `throw new APIManagementException("Error message to log", ExceptionCodes.EXC
 
 ```
 
+In v1.0 REST APIs, we allow throwing `APIManagementException` to even higher layer. Note `throws APIManagementException` at the method signature.
+
 **That's all we need to do!**
 
 Try invoking the API and see whether you are getting the proper error response.
