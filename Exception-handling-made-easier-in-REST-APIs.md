@@ -100,7 +100,7 @@ But, there is no WSDL present in the API so we need to provide an error to the u
     NO_WSDL_AVAILABLE_FOR_API(900684, "WSDL Not Found", 404, "No WSDL Available for the API %s:%s"),
 ```
 
-2. Create an exception with the above code and throw to the upper layers.
+2. Create an exception with the above `ExceptionCode` and throw to the upper layers.
 
 ```java
        if (registry.resourceExists(wsdlResourcePath)) {
@@ -113,4 +113,46 @@ But, there is no WSDL present in the API so we need to provide an error to the u
        }
 ```
 
+3. Throw the Exception to the upper layer from the REST API implementation.
 
+```java
+    @Override
+    public Response getWSDLOfAPI(String apiId, String ifNoneMatch, MessageContext messageContext)
+            throws APIManagementException {
+         APIProvider apiProvider = RestApiUtil.getLoggedInUserProvider();
+         String tenantDomain = RestApiUtil.getLoggedInUserTenantDomain();
+         APIIdentifier apiIdentifier = APIMappingUtil.getAPIIdentifierFromUUID(apiId, tenantDomain);
+         // This will throw the APIManagementException when the WSDL doesn't exist for the API. 
+         // But, the exception is not caught at this method and thrown to the upper layers.
+         ResourceFile getWSDLResponse = apiProvider.getWSDL(apiIdentifier);
+         return RestApiUtil.getResponseFromResourceFile(apiIdentifier.toString(), getWSDLResponse);
+    }
+
+```
+
+That's it!
+
+Try invoking the API and see whether you are getting the proper error response.
+
+```
+GET https://localhost:9443/api/am/publisher/v1.0/apis/0a6d997f-b2c6-46cd-b8da-f097f38df5ce-43fe-a1db-b5820271065b/wsdl HTTP/1.1
+Authorization: Bearer f82832e9-19da-3694-bded-8d86330548d2
+Host: localhost:9443
+
+
+HTTP/1.1 404 
+Date: Mon, 23 Sep 2019 09:54:51 GMT
+Content-Type: application/json
+Server: WSO2 Carbon Server
+
+{
+   "code": 900684,
+   "message": "WSDL Not Found",
+   "description": "No WSDL Available for the API PizzaShackAPI:1.0.0",
+   "moreInfo": "",
+   "error": []
+}
+
+```
+
+## How does this work?
