@@ -103,10 +103,10 @@ This procedure suggesting an easy and straightforward way to solve this.
 ```
 
 An ExceptionCode gets 4 parameters:
-`errorCode`: A unique code which represents the error. Make sure there are no conflicts with any other error code which is already defined.
-`errorMessage`: Title of the error message
-`httpErrorCode`: Mapped HTTP Status code for the error
-`errorDescription`: Description of the error message
+* `errorCode`: A unique code which represents the error. Make sure there are no conflicts with any other error code which is already defined.
+* `errorMessage`: Title of the error message
+* `httpErrorCode`: Mapped HTTP Status code for the error
+* `errorDescription`: Description of the error message
 
 2. Create an exception with the above `ExceptionCode` and throw to the upper layers.
 
