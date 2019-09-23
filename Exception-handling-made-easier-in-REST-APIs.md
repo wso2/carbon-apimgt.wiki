@@ -2,6 +2,8 @@ Handling errors are essential in almost any scenario. An important task we shoul
 
 In this wiki, we are discussing an easier way to do it after solving a few problems we had earlier.
 
+_We already had some parts of this implementation in our C5 based codebase. This is an improved version of it._
+
 ## The Problem:
 
 A typical request/response flow involving the REST API looks like below:
@@ -72,8 +74,6 @@ This becomes a bit ugly and a repetitive task.
 
 ## Solving this .. 
 
-Now we have a straightforward, clean, easy and a less repetitive way to solve this.
-
 Consider the below simple scenario.
 
 1. The user creates a normal REST API: `POST /apis` 
@@ -92,6 +92,8 @@ But, there is no WSDL present in the API so we need to provide an error to the u
 
 ### Procedure
 
+This procedure suggesting an easy and straightforward way to solve this.
+
 1. Define an `ExceptionCode` in [`ExceptionCodes.java`](https://github.com/wso2/carbon-apimgt/blob/master/components/apimgt/org.wso2.carbon.apimgt.api/src/main/java/org/wso2/carbon/apimgt/api/ExceptionCodes.java) in a way that clearly describes the error.
 
 ```java
@@ -99,6 +101,12 @@ But, there is no WSDL present in the API so we need to provide an error to the u
     ...
     NO_WSDL_AVAILABLE_FOR_API(900684, "WSDL Not Found", 404, "No WSDL Available for the API %s:%s"),
 ```
+
+An ExceptionCode gets 4 parameters:
+`errorCode`: A unique code which represents the error. Make sure there are no conflicts with any other error code which is already defined.
+`errorMessage`: Title of the error message
+`httpErrorCode`: Mapped HTTP Status code for the error
+`errorDescription`: Description of the error message
 
 2. Create an exception with the above `ExceptionCode` and throw to the upper layers.
 
@@ -112,6 +120,10 @@ But, there is no WSDL present in the API so we need to provide an error to the u
                     apiId.getVersion()));
        }
 ```
+
+**Note:** 
+You can use ExceptionCodes.from() method to pass the templated parameters defined in the ExceptionCode. Otherwise, just pass the ExceptionCode to the APIManagementException instance. 
+eg: `throw new APIManagementException("Error message to log", ExceptionCodes.EXCEPTION_CODE_FOR_ERROR)`
 
 3. Throw the Exception to the upper layer from the REST API implementation.
 
@@ -130,7 +142,7 @@ But, there is no WSDL present in the API so we need to provide an error to the u
 
 ```
 
-That's it!
+**That's all we need to do!**
 
 Try invoking the API and see whether you are getting the proper error response.
 
@@ -155,4 +167,74 @@ Server: WSO2 Carbon Server
 
 ```
 
+**Server logs:**
+
+```
+[2019-09-23 15:32:36,435] ERROR - GlobalThrowableMapper A defined exception has been captured and mapped to an HTTP response by the global exception mapper 
+org.wso2.carbon.apimgt.api.APIManagementException: No WSDL found for the API: admin-PizzaShackAPI-1.0.0
+	at org.wso2.carbon.apimgt.impl.AbstractAPIManager.getWSDL_aroundBody58(AbstractAPIManager.java:1073) ~[org.wso2.carbon.apimgt.impl_6.5.122.SNAPSHOT.jar:?]
+	at org.wso2.carbon.apimgt.impl.AbstractAPIManager.getWSDL(AbstractAPIManager.java:1041) ~[org.wso2.carbon.apimgt.impl_6.5.122.SNAPSHOT.jar:?]
+	at org.wso2.carbon.apimgt.impl.UserAwareAPIProvider.getWSDL_aroundBody8(UserAwareAPIProvider.java:94) ~[org.wso2.carbon.apimgt.impl_6.5.122.SNAPSHOT.jar:?]
+	at org.wso2.carbon.apimgt.impl.UserAwareAPIProvider.getWSDL(UserAwareAPIProvider.java:92) ~[org.wso2.carbon.apimgt.impl_6.5.122.SNAPSHOT.jar:?]
+```
+
+
 ## How does this work?
+
+The REST APIs are configured with an `ExceptionMapper` [GlobalThrowableMapper.java](https://github.com/wso2/carbon-apimgt/blob/master/components/apimgt/org.wso2.carbon.apimgt.rest.api.util/src/main/java/org/wso2/carbon/apimgt/rest/api/util/exception/GlobalThrowableMapper.java) which can trap exceptions thrown from the REST API Implementation layer and map that to an HTTP Response. 
+
+`GlobalThrowableMapper.java` is the central point which all the exceptions are handled at the REST API level before responding to the client. It will first of all log the exception to make sure no exception is swallowed.
+
+It has a logic to filter exceptions of type `APIManagementException` and convert that to an HTTP Response using the ExceptionCode it includes.
+
+The mapping would be as follows:
+
+`EXCEPTION_CODE_FOR_ERROR($errorCode, $errorMessage, $httpStatusCode, $description),`
+
+```
+HTTP/1.1 $httpStatusCode 
+Date: Mon, 23 Sep 2019 09:54:51 GMT
+Content-Type: application/json
+Server: WSO2 Carbon Server
+
+{
+   "code": $errorCode,
+   "message": $errorMessage,
+   "description": $description,
+   "moreInfo": "",
+   "error": []
+}
+```
+
+## Using this for validation in REST API implementation layer
+
+We can also use this as an alternative for `RestAPIUtil.handleXXXRequest()`.
+
+Instead of:
+```
+RestApiUtil.handleBadRequest(
+       "Action '" + action + "' is not allowed. Allowed actions are " + Arrays
+              .toString(nextAllowedStates), log);
+```
+
+Use:
+
+```java
+// define exception code in `ExceptionCodes.java`
+INVALID_LIFECYCLE_ACTION(900883, "Invalid Lifecycle Action", 400, "Allowed actions are %s"),
+```
+
+```java
+@Override
+public Response apisChangeLifecyclePost(String action, String apiId, String lifecycleChecklist,
+       String ifMatch, MessageContext messageContext) throws APIManagementException {
+     ...
+     String[] nextAllowedStates = (String[]) apiLCData.get(APIConstants.LC_NEXT_STATES);
+     if (!ArrayUtils.contains(nextAllowedStates, action)) {
+          // throw the exception in the REST API layer.
+          throw new APIManagementException(ExceptionCodes.from(ExceptionCodes.INVALID_LIFECYCLE_ACTION, Arrays
+              .toString(nextAllowedStates)));
+     }
+     ...
+}
+```
