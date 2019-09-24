@@ -125,7 +125,7 @@ An ExceptionCode gets 4 parameters:
 You can use `ExceptionCodes.from()` method to pass the templated parameters defined in the ExceptionCode. Otherwise, just pass the ExceptionCode to the APIManagementException instance. 
 eg: `throw new APIManagementException("Error message to log", ExceptionCodes.EXCEPTION_CODE_FOR_ERROR)`
 
-3. Throw the Exception to the upper layer from the REST API implementation.
+3. Throw the Exception to the upper layer even from the REST API implementation. **\*\*\***
 
 ```java
     @Override
@@ -142,7 +142,7 @@ eg: `throw new APIManagementException("Error message to log", ExceptionCodes.EXC
 
 ```
 
-In v1.0 REST APIs, we allow throwing `APIManagementException` to even higher layer. Note `throws APIManagementException` at the method signature.
+**\*\*\*** In v1.0 REST APIs, we allow throwing `APIManagementException` to even higher layer. Note `throws APIManagementException` at the method signature.
 
 **That's all we need to do!**
 
