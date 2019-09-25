@@ -2,7 +2,7 @@ Handling errors are essential in almost any scenario. An important task we shoul
 
 In this wiki, we are discussing an easier way to do it after solving a few problems we had earlier.
 
-_We already had some parts of this implementation in our C5 based codebase. This is an improved version of it._
+We already had some parts of this implementation in our C5 based codebase. This is an improved version of it.
 
 ## The Problem:
 
