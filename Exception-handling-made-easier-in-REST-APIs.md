@@ -144,7 +144,7 @@ eg: `throw new APIManagementException("Error message to log", ExceptionCodes.EXC
 
 **\*\*\*** In v1.0 REST APIs, we allow throwing `APIManagementException` to even higher layer. Note `throws APIManagementException` at the method signature.
 
-**That's all we need to do!**
+**That's it!**
 
 Try invoking the API and see whether you are getting the proper error response.
 
@@ -189,6 +189,8 @@ The REST APIs are configured with an `ExceptionMapper` [GlobalThrowableMapper.ja
 
 It has a logic to filter exceptions of type `APIManagementException` and convert that to an HTTP Response using the ExceptionCode it includes.
 
+![Copy of REST API Arch](https://user-images.githubusercontent.com/1591316/65573240-f4abf580-df87-11e9-8784-4c8b4683d598.png)
+
 The mapping would be as follows:
 
 `EXCEPTION_CODE_FOR_ERROR($errorCode, $errorMessage, $httpStatusCode, $description),`
@@ -207,6 +209,16 @@ Server: WSO2 Carbon Server
    "error": []
 }
 ```
+
+The ExceptionMapper is configured in `beans.xml`.
+
+```xml
+        <jaxrs:providers>
+            ...
+            <bean class="org.wso2.carbon.apimgt.rest.api.util.exception.GlobalThrowableMapper" />
+        </jaxrs:providers>
+```
+
 
 ## Using this for validation in REST API implementation layer
 
