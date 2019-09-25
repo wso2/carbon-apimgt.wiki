@@ -92,8 +92,6 @@ But, there is no WSDL present in the API so we need to provide an error to the u
 
 ### Procedure
 
-This procedure suggesting an easy and straightforward way to solve this.
-
 1. Define an `ExceptionCode` in [`ExceptionCodes.java`](https://github.com/wso2/carbon-apimgt/blob/master/components/apimgt/org.wso2.carbon.apimgt.api/src/main/java/org/wso2/carbon/apimgt/api/ExceptionCodes.java) in a way that clearly describes the error.
 
 ```java
