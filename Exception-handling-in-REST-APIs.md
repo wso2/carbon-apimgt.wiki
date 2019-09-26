@@ -18,26 +18,8 @@ An error can happen at any point in the above flow.
 
 For an error happening at the (1) and (3) can be easily handled because it is at the REST API layer. 
 
-Some examples in our [code which validates invalid tiers when updating an API](https://github.com/wso2/carbon-apimgt/blob/f15f7e348569cb5b73dd661a6d2e159be37f2947/components/apimgt/org.wso2.carbon.apimgt.rest.api.publisher.v1/src/main/java/org/wso2/carbon/apimgt/rest/api/publisher/v1/impl/ApisApiServiceImpl.java#L548-L556):
 
-``` java
-@Override
-    public Response apisApiIdPut(String apiId, APIDTO body, String ifMatch, MessageContext messageContext) {
-    ...
-            if (tiersFromDTO != null && !tiersFromDTO.isEmpty()) {
-                //check whether the added API's tiers are all valid
-                Set<Tier> definedTiers = apiProvider.getTiers();
-                List<String> invalidTiers = RestApiUtil.getInvalidTierNames(definedTiers, tiersFromDTO);
-                if (invalidTiers.size() > 0) {
-                    RestApiUtil.handleBadRequest(
-                            "Specified tier(s) " + Arrays.toString(invalidTiers.toArray()) + " are invalid", log);
-                }
-            }
-    ...
-    }
-```
-
-When it comes to the errors happening at the API Mgt Core Impl (2) the exception handling code starts to become ugly. 
+But when it comes to the errors happening at the API Mgt Core Impl (2) the exception handling code starts to become ugly. 
 
 See this example for [handling different failure cases when updating an API](https://github.com/wso2/carbon-apimgt/blob/f15f7e348569cb5b73dd661a6d2e159be37f2947/components/apimgt/org.wso2.carbon.apimgt.rest.api.publisher.v1/src/main/java/org/wso2/carbon/apimgt/rest/api/publisher/v1/impl/ApisApiServiceImpl.java#L586-L600):
 
