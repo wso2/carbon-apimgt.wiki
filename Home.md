@@ -13,4 +13,4 @@ Welcome to the WSO2 API Manager Developer Guide.
    * [Store REST API](https://wso2.github.io/carbon-apimgt/apidocs/store/v1/)
 * [UX/UI Guidelines](http://wso2.github.io/carbon-apimgt/HIG/)
 * [Permission validation on the Publisher UI elemets for API update](https://github.com/wso2/carbon-apimgt/wiki/Permission-validation-on-the-Publisher-UI-elemets-for-API-update)
-* [Exception handling made easier in REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Exception-handling-made-easier-in-REST-APIs)
+* [Exception handling in REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Exception-handling-in-REST-APIs)
