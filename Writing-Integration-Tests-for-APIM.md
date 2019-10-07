@@ -17,7 +17,7 @@
           }
 }
 ```
-* Use restAPIPublisher and restAPIStore variables defined and initialized in the base class, if we are implementing the tests with the usermode defined in the test class which we are implementing. That is, we are not creating new users and new roles. In this case we need to initialize the above two variables again in our test class for the newly created users.
+* Use restAPIPublisher and restAPIStore variables defined and initialized in the base class, if we are implementing the tests with the usermode defined in the test class which we are implementing. That is, when we are not creating new users and new roles. In the case of having new users and roles, we need to initialize the above two variables again in our test class for the newly created users.
 * Include super.cleanUp() method in the @AfterClass method in each and every test class. This will make sure that all the APIs, Subscriptions and Applications are deleted if they are missed.
 * Use the common methods defined such as createPublishAndSubscribeToAPI(), createAndPublishAPI() when creating, publishing and subscribing APIs in test classes. This is to avoid code duplication.
 * Avoid adding common test methods (testAddAPI(), testLifecycleChange()) in the test classes of other use cases such as APIImportExportTestCase rather use the methods mentioned in the previous point in the setEnvironment() method (@BeforeClass)
