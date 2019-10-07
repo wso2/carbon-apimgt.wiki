@@ -1,4 +1,4 @@
-## Some useful best practices to follow when writing integration tests fro APIM.
+## Some useful best practices to follow when writing integration tests for APIM.
 
 * Avoid creating and using configuration files for each test case rather merge similar configuration files and use it for all test cases. 
   * For example: If 3 test cases needs to change values in api-manager.xml/deployment.yaml, merge all 3 changes in one file rather than using 3 different api-manager.xml/deployment/yaml
