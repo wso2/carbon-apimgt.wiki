@@ -109,15 +109,16 @@ import { withAPI } from 'AppComponents/Apis/Details/components/ApiContext';
 ## Permission Model - Key
 
 Publisher users are allowed to update the below fields.
-	•	Visibility on store 
-	•	Tags - has to remove from in configuration tab
-	•	API Documentation
-	•	Subscription availability
-	•	Subscription tiers
-	•	Business info
-	•	Gateways
-	•	API properties
-	•	Monatization
+*	Visibility on store 
+* 	Tags - has to remove from in configuration tab
+* 	API Documentation
+* 	Subscription availability
+* 	Subscription tiers
+* 	Business info
+* 	Gateways
+* 	API properties
+* 	Monatization
+*       API Thumbnail image
 
 Creator users are allowed to update any API field, only if the API is in "Created" life cycle status.
 This condition is handled within the function.
