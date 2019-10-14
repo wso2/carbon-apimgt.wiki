@@ -116,9 +116,10 @@ Publisher users are allowed to update the below fields.
 * 	Subscription tiers
 * 	Business info
 * 	Gateways
-* 	API properties
+* 	API properties 
 * 	Monatization
-*       API Thumbnail image
+* API Thumbnail image
+
 
 Creator users are allowed to update any API field, only if the API is in "Created" life cycle status.
 This condition is handled within the function.
