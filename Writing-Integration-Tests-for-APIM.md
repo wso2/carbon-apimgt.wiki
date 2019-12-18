@@ -22,6 +22,25 @@
 * Use the common methods defined such as createPublishAndSubscribeToAPI(), createAndPublishAPI() when creating, publishing and subscribing APIs in test classes. This is to avoid code duplication.
 * Avoid adding common test methods (testAddAPI(), testLifecycleChange()) in the test classes of other use cases such as APIImportExportTestCase rather use the methods mentioned in the previous point in the setEnvironment() method (@BeforeClass)
 * In case it is impossible to use @BeforeTest and @AfterTest, use the @BeforeClass annotation to initialize the environment and other instances. Use @AfterClass to clean up all resources used inside the test and make sure to revert the system to its initial state.
+* Use the newly introduced test user modes in the new tests as follows. Assume that the test case is CORSHeadersTestCase.
+
+```
+    @DataProvider
+    public static Object[][] userModeDataProvider() {
+        return new Object[][] { new Object[] { TestUserMode.SUPER_TENANT_ADMIN },
+                new Object[] { TestUserMode.TENANT_ADMIN },
+                new Object[] { TestUserMode.SUPER_TENANT_USER_STORE_USER },
+                new Object[] { TestUserMode.SUPER_TENANT_EMAIL_USER },
+                new Object[] { TestUserMode.TENANT_EMAIL_USER },
+        };
+    }
+
+    @Factory(dataProvider = "userModeDataProvider")
+    public CORSHeadersTestCase(TestUserMode userMode) {
+        this.userMode = userMode;
+    }
+```
+
 * Use assert statements instead of System.out.print() while running tests.
 * Include Javadocs at the top of the class, and make sure to include a description under the @Test annotation.
 * All test method names should start with the prefix test, e.g., testAddResorce, testVerifyAvailabilty, etc.
