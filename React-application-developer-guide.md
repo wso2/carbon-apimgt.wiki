@@ -14,22 +14,24 @@ You should have NPM (minimum 5.7.0) and [Node.js](https://nodejs.org/en/download
 
 ### Source
 All the UI apps reside in [wso2/carbon-apimgt](https://github.com/wso2/carbon-apimgt/) repository.
-* [Publisher UI App](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.store.feature/src/main/resources/publisher-new/)
-* [Store UI App](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.store.feature/src/main/resources/store-new/)
+* [Publisher UI App](https://github.com/wso2/carbon-apimgt/tree/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher)
+* [DevPortal UI App](https://github.com/wso2/carbon-apimgt/tree/master/features/apimgt/org.wso2.carbon.apimgt.store.feature/src/main/resources/devportal)
+* [Admin UI App](https://github.com/wso2/carbon-apimgt/tree/master/features/apimgt/org.wso2.carbon.apimgt.admin.feature/src/main/resources/admin)
 
 Unit test for each app is located inside the individual apps.
 and new UI Integration tests are located in [wso2/product-apim](https://github.com/wso2/product-apim/tree/master/modules/integration/tests-integration/tests-backend/src/test/resources/jest-integration-tests)
 
 ### Building the product from source
 
-1. build [carbon-kernel](https://github.com/wso2/carbon-kernel)
-2. build [carbon-apimgt](https://github.com/wso2/carbon-apimgt)
-3. build [product-apim](https://github.com/wso2/product-apim)
+1. build [carbon-apimgt](https://github.com/wso2/carbon-apimgt)
+2. build [product-apim](https://github.com/wso2/product-apim)
 
 ### Building the UI(SPA) applications
-We have two [build options](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/package.json#L9-L10) 
-1. Development build `npm run build:dev`
-2. Production build `npm run build:prod`
+We have two [build options](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher/package.json#L9-L10) 
+
+1. Navigate to `carbon-apimgt/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher`
+2. Development build `npm run build:dev`
+3. Production build `npm run build:prod`
 
 Development build: Provide continues building support and skip es-lint validations, This build is intended to be used in development environments. We have skipped the es-lint validations in this build because most of the IDEAs nowadays support linting through plugins.
 
@@ -37,19 +39,19 @@ Production builds: This build will simply pass the webpack production environmen
 
 ### Extending or modifying a React applications
 
-#### Extention model
+#### Extension model
 
 ### Accessibility
 We should follow the guidelines given in [following standard](https://www.w3.org/TR/wai-aria-practices/) documentation. It also contains a set of examples for checkout. [React documentation](https://reactjs.org/docs/accessibility.html) also contains some examples for implementing web accessibility support using React JSX syntax.
 
 
-### Internationalisation (I18n)
+### Internationalization (I18n)
 
 Checkout the i18n wiki page for more information
 
 ### Props validation
 
-Please add props validation for nested objects as well. Otherwise, we will never be able to bump [this plugin version](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/package.json#L89)
+Please add props validation for nested objects as well. Otherwise, we will never be able to bump [this plugin version](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher/package.json#L89)
 
 ### User experience design
 When placing an `Action` and `Cancel` button pair
@@ -63,8 +65,8 @@ Place the `Action` to the left of the `Cancel` button.
 
 ### No page content, Only page load animation and no errors in console either.
 
-Most probably you would have missed a class or function export in somewhere in the code. This is a [known issue]( https://github.com/wso2/product-apim/issues/5295) and will be fixed in a later release. If you couldn't figure out where is the issue, You can temporally change the render element in [here](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/source/src/Publisher.jsx#L179) to directly imported `ProtectedApp` component.
-For example, use the following import in [Publisher.jsx](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher-new/source/src/Publisher.jsx) 
+Most probably you would have missed a class or function export in somewhere in the code. This is a [known issue]( https://github.com/wso2/product-apim/issues/5295) and will be fixed in a later release. If you couldn't figure out where is the issue, You can temporally change the render element in [here](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher/source/src/Publisher.jsx#L179) to directly imported `ProtectedApp` component.
+For example, use the following import in [Publisher.jsx](https://github.com/wso2/carbon-apimgt/blob/master/features/apimgt/org.wso2.carbon.apimgt.publisher.feature/src/main/resources/publisher/source/src/Publisher.jsx) 
 
 ```javascript
 import PA from './app/ProtectedApp';
