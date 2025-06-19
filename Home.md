@@ -7,11 +7,19 @@ Welcome to the WSO2 API Manager Developer Guide.
 * Test implementation
   * [E-2-E tests](https://github.com/wso2/product-apim/blob/master/modules/integration/tests-integration/tests-backend/src/test/resources/jest-integration-tests/README.md)
   * [Unit tests](https://github.com/wso2/carbon-apimgt/wiki/Unit-&-Integration-tests)
-* [Adding Examples for REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Adding-Examples-for-REST-APIs)
+* [UX/UI Guidelines](http://wso2.github.io/carbon-apimgt/HIG/)
+* [Permission validation on the Publisher UI elemets for API update](https://github.com/wso2/carbon-apimgt/wiki/Permission-validation-on-the-Publisher-UI-elemets-for-API-update)
+* [React Apps preformance](https://github.com/wso2/carbon-apimgt/wiki/SPA-apps-run-and-loading-time-performance-optimisation)
+
+## REST API Best Practices
+### Introduction to REST APIs
+### Product REST APIs
 * REST API Documentation Links:
    * [Publisher REST API](https://wso2.github.io/carbon-apimgt/apidocs/publisher/v1/)
    * [Store REST API](https://wso2.github.io/carbon-apimgt/apidocs/store/v1/)
-* [UX/UI Guidelines](http://wso2.github.io/carbon-apimgt/HIG/)
-* [Permission validation on the Publisher UI elemets for API update](https://github.com/wso2/carbon-apimgt/wiki/Permission-validation-on-the-Publisher-UI-elemets-for-API-update)
+## Coding for product REST APIs
+## Resource definitions
+## Adding Examples for REST APIs 
+* [Adding Examples for REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Adding-Examples-for-REST-APIs)
+## Error Handling
 * [Exception handling in REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Exception-handling-in-REST-APIs)
-* [React Apps preformance](https://github.com/wso2/carbon-apimgt/wiki/SPA-apps-run-and-loading-time-performance-optimisation)
