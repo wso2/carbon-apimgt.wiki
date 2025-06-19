@@ -12,11 +12,20 @@ Welcome to the WSO2 API Manager Developer Guide.
 * [React Apps preformance](https://github.com/wso2/carbon-apimgt/wiki/SPA-apps-run-and-loading-time-performance-optimisation)
 
 # REST API Best Practices
-### Introduction to REST APIs
+### [Introduction to REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Introduction-to-REST-APIs)
 ### Product REST APIs
-Please find the Documentation Links for the REST APIs exposed by the WSO2 API Manager:
-   * [Publisher REST API](https://wso2.github.io/carbon-apimgt/apidocs/publisher/v1/)
-   * [Store REST API](https://wso2.github.io/carbon-apimgt/apidocs/store/v1/)
+
+API | Link to Documentation
+-- | --
+WSO2 Publisher API v4 | https://apim.docs.wso2.com/en/4.5.0/reference/product-apis/publisher-apis/publisher-v4/publisher-v4/
+WSO2 Developer Portal API v3 | https://apim.docs.wso2.com/en/4.5.0/reference/product-apis/devportal-apis/devportal-v3/devportal-v3/
+WSO2 Admin Portal API v4 | https://apim.docs.wso2.com/en/4.5.0/reference/product-apis/admin-apis/admin-v4/admin-v4/
+WSO2 Gateway API v2 | https://apim.docs.wso2.com/en/4.5.0/reference/product-apis/gateway-apis/gateway-v2/gateway-v2/
+WSO2 Service Catalog API v1 | https://apim.docs.wso2.com/en/4.5.0/reference/product-apis/service-catalog-apis/service-catalog-v1/service-catalog-v1/
+WSO2 Devops API v0 | https://apim.docs.wso2.com/en/4.5.0/reference/product-apis/devops-apis/devops-v0/devops-v0/
+WSO2 Governance API v1 | https://apim.docs.wso2.com/en/4.5.0/reference/product-apis/governance-apis/governance-v1/governance-v1/
+
+
 ### [Coding for Product REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Coding-for-product-REST-APIs)
 ### Resource definitions
 ### [Adding Examples for REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Adding-Examples-for-REST-APIs)
