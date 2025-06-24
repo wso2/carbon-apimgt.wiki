@@ -27,6 +27,6 @@ WSO2 Governance API v1 | https://apim.docs.wso2.com/en/4.5.0/reference/product-a
 
 
 ### [Coding for Product REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Coding-for-product-REST-APIs)
-### Resource definitions
-### [Adding Examples for REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Adding-Examples-for-REST-APIs)
-### [Exception handling in REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Exception-handling-in-REST-APIs)
+* #### Resource definitions
+* #### [Adding Examples for REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Adding-Examples-for-REST-APIs)
+* #### [Exception handling in REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Exception-handling-in-REST-APIs)
