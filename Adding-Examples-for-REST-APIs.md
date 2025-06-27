@@ -202,5 +202,9 @@ There are some cases that we cannot add requests and responses in the structured
 ```
 
 
+**Summary**
+
+- Use `rawRequest` and `rawResponse` for cases like `multipart/form-data` that are hard to express in structured format.
+- You may optionally include `curl` even in structured examples if you want to override the generated command.
 
 
