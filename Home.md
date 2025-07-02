@@ -12,7 +12,9 @@ Welcome to the WSO2 API Manager Developer Guide.
 * [React Apps preformance](https://github.com/wso2/carbon-apimgt/wiki/SPA-apps-run-and-loading-time-performance-optimisation)
 
 # REST API Best Practices
-### [Introduction to REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Introduction-to-REST-APIs)
+### Introduction to REST APIs
+   Refer [this](https://github.com/wso2/carbon-apimgt/wiki/Introduction-to-REST-APIs) guide for a quick start!
+
 ### Product REST APIs
 
 API | Link to Documentation
@@ -26,7 +28,8 @@ WSO2 Devops API v0 | https://apim.docs.wso2.com/en/4.5.0/reference/product-apis/
 WSO2 Governance API v1 | https://apim.docs.wso2.com/en/4.5.0/reference/product-apis/governance-apis/governance-v1/governance-v1/
 
 
-### [Coding for Product REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Coding-for-product-REST-APIs)
-* #### Resource definitions
+### Coding for Product REST APIs
+* #### [General Guidelines](https://github.com/wso2/carbon-apimgt/wiki/Coding-for-product-REST-APIs)
+* #### [Resource definitions](https://github.com/wso2/carbon-apimgt/wiki/Best-Practices-on-Resource-Definitions)
 * #### [Adding Examples for REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Adding-Examples-for-REST-APIs)
 * #### [Exception handling in REST APIs](https://github.com/wso2/carbon-apimgt/wiki/Exception-handling-in-REST-APIs)
