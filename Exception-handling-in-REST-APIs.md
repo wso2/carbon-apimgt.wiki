@@ -1,4 +1,4 @@
-Handling errors are essential in almost any scenario. An important task we should consider is to let the client know what went wrong and give him/her a direction to solve the issue. So, from the implementation PoV for any feature, it is an important task to think where the errors would come and propagate the errors to the client in a proper manner. 
+Handling errors are essential in almost any scenario. An important task we should consider is to let the client know what went wrong and give him/her a direction to solve the issue. So, from the implementation PoV for any feature, it is an important task to think where the errors would come and propagate the errors to the client in a proper manner.
 
 In this wiki, we are discussing an easier way to do it after solving a few problems we had earlier.
 
@@ -16,10 +16,10 @@ Client <-- (respone) --- REST API Implementation (3) <-- (respone) --- API Mgt C
 
 An error can happen at any point in the above flow.
 
-For an error happening at the (1) and (3) can be easily handled because it is at the REST API layer. 
+For an error happening at the (1) and (3) can be easily handled because it is at the REST API layer.
 
 
-But when it comes to the errors happening at the API Mgt Core Impl (2) the exception handling code starts to become ugly. 
+But when it comes to the errors happening at the API Mgt Core Impl (2) the exception handling code starts to become ugly.
 
 See this example for [handling different failure cases when updating an API](https://github.com/wso2/carbon-apimgt/blob/f15f7e348569cb5b73dd661a6d2e159be37f2947/components/apimgt/org.wso2.carbon.apimgt.rest.api.publisher.v1/src/main/java/org/wso2/carbon/apimgt/rest/api/publisher/v1/impl/ApisApiServiceImpl.java#L586-L600):
 
@@ -29,47 +29,48 @@ This becomes a bit ugly and a repetitive task.
 
 ``` java
 @Override
-    public Response apisApiIdPut(String apiId, APIDTO body, String ifMatch, MessageContext messageContext) {
-            ...
-            API apiToUpdate = APIMappingUtil.fromDTOtoAPI(body, apiIdentifier.getProviderName());
-            ...
-            apiProvider.manageAPI(apiToUpdate);
-            ...   
-            ...
-        } catch (APIManagementException e) {
-            //Auth failure occurs when cross tenant accessing APIs. Sends 404, since we don't need
-            // to expose the existence of the resource
-            if (RestApiUtil.isDueToResourceNotFound(e) || RestApiUtil.isDueToAuthorizationFailure(e)) {
-                RestApiUtil.handleResourceNotFoundError(RestApiConstants.RESOURCE_API, apiId, e, log);
-            } else if (isAuthorizationFailure(e)) {
-                RestApiUtil.handleAuthorizationFailure("Authorization failure while updating API : " + apiId, e, log);
-            } else {
-                String errorMessage = "Error while updating API : " + apiId;
-                RestApiUtil.handleInternalServerError(errorMessage, e, log);
-            }
-        } catch (FaultGatewaysException e) {
-            String errorMessage = "Error while updating API : " + apiId;
-            RestApiUtil.handleInternalServerError(errorMessage, e, log);
-        }
+   public Response apisApiIdPut(String apiId, APIDTO body, String ifMatch, MessageContext messageContext) {
+           ...
+           API apiToUpdate = APIMappingUtil.fromDTOtoAPI(body, apiIdentifier.getProviderName());
+           ...
+           apiProvider.manageAPI(apiToUpdate);
+           ...   
+           ...
+       } catch (APIManagementException e) {
+           //Auth failure occurs when cross tenant accessing APIs. Sends 404, since we don't need
+           // to expose the existence of the resource
+           if (RestApiUtil.isDueToResourceNotFound(e) || RestApiUtil.isDueToAuthorizationFailure(e)) {
+               RestApiUtil.handleResourceNotFoundError(RestApiConstants.RESOURCE_API, apiId, e, log);
+           } else if (isAuthorizationFailure(e)) {
+               RestApiUtil.handleAuthorizationFailure("Authorization failure while updating API : " + apiId, e, log);
+           } else {
+               String errorMessage = "Error while updating API : " + apiId;
+               RestApiUtil.handleInternalServerError(errorMessage, e, log);
+           }
+       } catch (FaultGatewaysException e) {
+           String errorMessage = "Error while updating API : " + apiId;
+           RestApiUtil.handleInternalServerError(errorMessage, e, log);
+       }
 
 ```
 
-## Solving this .. 
+## Solving this ..
 
 Consider the below simple scenario.
 
-1. The user creates a normal REST API: `POST /apis` 
-2. Tries to download its WSDL. `GET /apis/{id}/wsdl`
+1. A user tries to delete gateway environment
+```
+curl --location --request DELETE 'https://127.0.0.1:9443/api/am/admin/v4/environments/d7cf8523-9180-4255-84fa-6cb171c1f779' \
+--header 'Authorization: Bearer 91a5e83c-a400-3583-83cd-9623f815e578'
+```
 
-But, there is no WSDL present in the API so we need to provide an error to the user. But, if we are **not** writing any specific code to validate this case specifically, we only detect this at the core implementation layer when trying to fetch the WSDL from the registry and we figure out that the WSDL doesn't exist.
+But, if the given  `environmentId` is not available in the db, we need to provide an error to the user. But, if we are not writing any specific code to validate this case specifically, we only detect this at the core implementation layer when trying to fetch the environment from the registry and we figure out that the environment doesn't exist.
 
 ```java
-                if (registry.resourceExists(wsdlResourcePath)) {
-                    Resource resource = registry.get(wsdlResourcePath);
-                    return new ResourceFile(resource.getContentStream(), resource.getMediaType());
-                } else {
-                    // handle the exception
-                }
+            env = apiMgtDAO.getEnvironment(tenantDomain, uuid);
+            if (env == null) {
+                // Handle the exception
+            }
 ```
 
 ### Procedure
@@ -77,9 +78,10 @@ But, there is no WSDL present in the API so we need to provide an error to the u
 1. Define an `ExceptionCode` in [`ExceptionCodes.java`](https://github.com/wso2/carbon-apimgt/blob/master/components/apimgt/org.wso2.carbon.apimgt.api/src/main/java/org/wso2/carbon/apimgt/api/ExceptionCodes.java) in a way that clearly describes the error.
 
 ```java
-    //WSDL related codes
-    ...
-    NO_WSDL_AVAILABLE_FOR_API(900684, "WSDL Not Found", 404, "No WSDL Available for the API %s:%s"),
+   // Gateway related codes
+   ...
+   GATEWAY_ENVIRONMENT_NOT_FOUND(900506, "Gateway Environment not found", 404,
+            "Gateway Environment with %s not found"),
 ```
 
 An ExceptionCode gets 4 parameters:
@@ -91,60 +93,65 @@ An ExceptionCode gets 4 parameters:
 2. Create an exception with the above `ExceptionCode` and throw to the upper layers.
 
 ```java
-       if (registry.resourceExists(wsdlResourcePath)) {
-           Resource resource = registry.get(wsdlResourcePath);
-           return new ResourceFile(resource.getContentStream(), resource.getMediaType());
-       } else {
-           throw new APIManagementException("No WSDL found for the API: " + apiId,
-               ExceptionCodes.from(ExceptionCodes.NO_WSDL_AVAILABLE_FOR_API, apiId.getApiName(),
-                    apiId.getVersion()));
-       }
+    @Override
+    public Environment getEnvironment(String tenantDomain, String uuid) throws APIManagementException {
+        Environment env = APIUtil.getReadOnlyEnvironments().get(uuid);
+        if (env == null) {
+            env = apiMgtDAO.getEnvironment(tenantDomain, uuid);
+            if (env == null) {
+                String errorMessage = String.format("Failed to retrieve Environment with UUID %s. Environment not found",
+                        uuid);
+                throw new APIMgtResourceNotFoundException(errorMessage, ExceptionCodes.from(
+                        ExceptionCodes.GATEWAY_ENVIRONMENT_NOT_FOUND, String.format("UUID '%s'", uuid))
+                );
+            }
+        }
+        ...
 ```
 
 **Note:** 
 You can use `ExceptionCodes.from()` method to pass the templated parameters defined in the ExceptionCode. Otherwise, just pass the ExceptionCode to the APIManagementException instance. 
 eg: `throw new APIManagementException("Error message to log", ExceptionCodes.EXCEPTION_CODE_FOR_ERROR)`
 
-3. Throw the Exception to the upper layer even from the REST API implementation. **\*\*\***
+3. Throw the Exception to the upper layer even from the REST API implementation.
 
 ```java
     @Override
-    public Response getWSDLOfAPI(String apiId, String ifNoneMatch, MessageContext messageContext)
-            throws APIManagementException {
-         APIProvider apiProvider = RestApiUtil.getLoggedInUserProvider();
-         String tenantDomain = RestApiUtil.getLoggedInUserTenantDomain();
-         APIIdentifier apiIdentifier = APIMappingUtil.getAPIIdentifierFromUUID(apiId, tenantDomain);
-         // This will throw the APIManagementException when the WSDL doesn't exist for the API. 
-         // But, the exception is not caught at this method and thrown to the upper layers.
-         ResourceFile getWSDLResponse = apiProvider.getWSDL(apiIdentifier);
-         return RestApiUtil.getResponseFromResourceFile(apiIdentifier.toString(), getWSDLResponse);
+    public boolean hasExistingDeployments(String tenantDomain, String uuid) throws APIManagementException {
+        Environment existingEnv = getEnvironment(tenantDomain, uuid);
+        return StringUtils.isNotEmpty(
+                apiMgtDAO.getGatewayPolicyMappingByGatewayLabel(existingEnv.getDisplayName(), tenantDomain));
     }
-
 ```
 
-**\*\*\*** In v1.0 REST APIs, we allow throwing `APIManagementException` to even higher layer. Note `throws APIManagementException` at the method signature.
+```java
+    public Response environmentsEnvironmentIdDelete(String environmentId, MessageContext messageContext) throws APIManagementException {
+            APIAdmin apiAdmin = new APIAdminImpl();
+            //String tenantDomain = RestApiCommonUtil.getLoggedInUserTenantDomain();
+            String organization = RestApiUtil.getValidatedOrganization(messageContext);
+            if (apiAdmin.hasExistingDeployments(organization, environmentId)) {
+                RestApiUtil.handleConflict("Cannot delete the environment with id: " + environmentId
+                        + " as active gateway policy deployment exist", log);
+            }
+    ....
+```
+
+**From version 1.0 to later REST API versions (2.0, 3.0, 4.0)**, we allow throwing `APIManagementException` to even higher layer. Note `throws APIManagementException` at the method signature.
 
 **That's it!**
 
 Try invoking the API and see whether you are getting the proper error response.
 
 ```
-GET https://localhost:9443/api/am/publisher/v1.0/apis/0a6d997f-b2c6-46cd-b8da-f097f38df5ce-43fe-a1db-b5820271065b/wsdl HTTP/1.1
-Authorization: Bearer f82832e9-19da-3694-bded-8d86330548d2
-Host: localhost:9443
-
-
-HTTP/1.1 404 
-Date: Mon, 23 Sep 2019 09:54:51 GMT
-Content-Type: application/json
-Server: WSO2 Carbon Server
+curl --location --request DELETE 'https://127.0.0.1:9443/api/am/admin/v4/environments/d7cf8523-9180-4255-84fa-6cb171c1f779' \
+--header 'Authorization: Bearer 91a5e83c-a400-3583-83cd-9623f815e578'
 
 {
-   "code": 900684,
-   "message": "WSDL Not Found",
-   "description": "No WSDL Available for the API PizzaShackAPI:1.0.0",
-   "moreInfo": "",
-   "error": []
+    "code": 900506,
+    "message": "Gateway Environment not found",
+    "description": "Gateway Environment with UUID 'd7cf8523-9180-4255-84fa-6cb171c1f779' not found",
+    "moreInfo": "",
+    "error": []
 }
 
 ```
@@ -152,24 +159,34 @@ Server: WSO2 Carbon Server
 **Server logs:**
 
 ```
-[2019-09-23 15:32:36,435] ERROR - GlobalThrowableMapper A defined exception has been captured and mapped to an HTTP response by the global exception mapper 
-org.wso2.carbon.apimgt.api.APIManagementException: No WSDL found for the API: admin-PizzaShackAPI-1.0.0
-	at org.wso2.carbon.apimgt.impl.AbstractAPIManager.getWSDL_aroundBody58(AbstractAPIManager.java:1073) ~[org.wso2.carbon.apimgt.impl_6.5.122.SNAPSHOT.jar:?]
-	at org.wso2.carbon.apimgt.impl.AbstractAPIManager.getWSDL(AbstractAPIManager.java:1041) ~[org.wso2.carbon.apimgt.impl_6.5.122.SNAPSHOT.jar:?]
-	at org.wso2.carbon.apimgt.impl.UserAwareAPIProvider.getWSDL_aroundBody8(UserAwareAPIProvider.java:94) ~[org.wso2.carbon.apimgt.impl_6.5.122.SNAPSHOT.jar:?]
-	at org.wso2.carbon.apimgt.impl.UserAwareAPIProvider.getWSDL(UserAwareAPIProvider.java:92) ~[org.wso2.carbon.apimgt.impl_6.5.122.SNAPSHOT.jar:?]
+[2025-06-29 20:30:03,579] ERROR - GlobalThrowableMapper Failed to retrieve Environment with UUID d7cf8523-9180-4255-84fa-6cb171c1f779. Environment not found
 ```
 
 
 ## How does this work?
 
-The REST APIs are configured with an `ExceptionMapper` [GlobalThrowableMapper.java](https://github.com/wso2/carbon-apimgt/blob/master/components/apimgt/org.wso2.carbon.apimgt.rest.api.util/src/main/java/org/wso2/carbon/apimgt/rest/api/util/exception/GlobalThrowableMapper.java) which can trap exceptions thrown from the REST API Implementation layer and map that to an HTTP Response. 
+- The REST APIs are configured with an `ExceptionMapper` [GlobalThrowableMapper.java](https://github.com/wso2/carbon-apimgt/blob/master/components/apimgt/org.wso2.carbon.apimgt.rest.api.util/src/main/java/org/wso2/carbon/apimgt/rest/api/util/exception/GlobalThrowableMapper.java) which can trap exceptions thrown from the REST API Implementation layer and map that to an HTTP Response.
 
-`GlobalThrowableMapper.java` is the central point which all the exceptions are handled at the REST API level before responding to the client. It will first of all log the exception to make sure no exception is swallowed.
+- The `GlobalThrowableMapper` class is an implementation of the `JAX-RS ExceptionMapper<Throwable> ` interface, which provides a centralized mechanism to handle all exceptions thrown by the REST API implementation layer and map them to appropriate HTTP responses. 
 
-It has a logic to filter exceptions of type `APIManagementException` and convert that to an HTTP Response using the ExceptionCode it includes.
+- This ensures that exceptions are not only logged but also converted into meaningful and consistent HTTP responses that can be sent back to the client.
+
+- It acts as the global exception mapper for the REST API layer. Any uncaught exception thrown from the REST API implementation is intercepted by this mapper.
+
+```
+    <init-param>
+        <param-name>jaxrs.providers</param-name>
+        <param-value>
+            com.fasterxml.jackson.jaxrs.json.JacksonJsonProvider,
+            org.wso2.carbon.apimgt.rest.api.util.exception.GlobalThrowableMapper,
+            org.apache.cxf.rs.security.cors.CrossOriginResourceSharingFilter(allowHeaders=Authorization allowHeaders=X-WSO2-Tenant allowHeaders=content-type exposeHeaders=Content-Disposition allowCredentials=true allowOrigins={systemProperties['rest.api.admin.allowed.origins']})
+        </param-value>
+    </init-param>
+```
 
 ![Copy of REST API Arch](https://user-images.githubusercontent.com/1591316/65573240-f4abf580-df87-11e9-8784-4c8b4683d598.png)
+
+**In Summary**, the exception is thrown from the exact point where it occurs and throw it to higher level. It is then mapped to an appropriate HTTP response using an `ExceptionMapper`, which converts it into a proper HTTP error response sent back to the client.
 
 The mapping would be as follows:
 
@@ -182,21 +199,21 @@ Content-Type: application/json
 Server: WSO2 Carbon Server
 
 {
-   "code": $errorCode,
-   "message": $errorMessage,
-   "description": $description,
-   "moreInfo": "",
-   "error": []
+  "code": $errorCode,
+  "message": $errorMessage,
+  "description": $description,
+  "moreInfo": "",
+  "error": []
 }
 ```
 
 The ExceptionMapper is configured in `beans.xml`.
 
 ```xml
-        <jaxrs:providers>
-            ...
-            <bean class="org.wso2.carbon.apimgt.rest.api.util.exception.GlobalThrowableMapper" />
-        </jaxrs:providers>
+       <jaxrs:providers>
+           ...
+           <bean class="org.wso2.carbon.apimgt.rest.api.util.exception.GlobalThrowableMapper" />
+       </jaxrs:providers>
 ```
 
 
@@ -207,8 +224,8 @@ We can also use this as an alternative for `RestAPIUtil.handleXXXRequest()`.
 Instead of:
 ```
 RestApiUtil.handleBadRequest(
-       "Action '" + action + "' is not allowed. Allowed actions are " + Arrays
-              .toString(nextAllowedStates), log);
+      "Action '" + action + "' is not allowed. Allowed actions are " + Arrays
+             .toString(nextAllowedStates), log);
 ```
 
 Use:
@@ -221,14 +238,14 @@ INVALID_LIFECYCLE_ACTION(900883, "Invalid Lifecycle Action", 400, "Allowed actio
 ```java
 @Override
 public Response apisChangeLifecyclePost(String action, String apiId, String lifecycleChecklist,
-       String ifMatch, MessageContext messageContext) throws APIManagementException {
-     ...
-     String[] nextAllowedStates = (String[]) apiLCData.get(APIConstants.LC_NEXT_STATES);
-     if (!ArrayUtils.contains(nextAllowedStates, action)) {
-          // throw the exception in the REST API layer.
-          throw new APIManagementException(ExceptionCodes.from(ExceptionCodes.INVALID_LIFECYCLE_ACTION, Arrays
-              .toString(nextAllowedStates)));
-     }
-     ...
+      String ifMatch, MessageContext messageContext) throws APIManagementException {
+    ...
+    String[] nextAllowedStates = (String[]) apiLCData.get(APIConstants.LC_NEXT_STATES);
+    if (!ArrayUtils.contains(nextAllowedStates, action)) {
+         // throw the exception in the REST API layer.
+         throw new APIManagementException(ExceptionCodes.from(ExceptionCodes.INVALID_LIFECYCLE_ACTION, Arrays
+             .toString(nextAllowedStates)));
+    }
+    ...
 }
 ```
