@@ -50,3 +50,14 @@ When designing or consuming a REST API, two components are essential:
 
 Together, they allow clients to perform precise operations on resources in a predictable and uniform way.
 
+## OpenAPI Specification (OAS)
+The OpenAPI Specification (OAS) is a standardized, language-agnostic format for describing RESTful APIs. It enables both humans and machines to understand the capabilities of a service without access to source code or additional documentation.
+WSO2 API Manager supports both OpenAPI 2.0 (formerly Swagger 2.0) and OpenAPI 3.0 specifications for defining APIs.
+
+References : 
+* [OpenAPI 2.x (Swagger 2) Specification](https://swagger.io/specification/v2/)
+* [OpenAPI 3.x Specification](https://swagger.io/specification/)
+
+
+These specifications can be used when importing or exporting API definitions, generating client/server SDKs, and integrating with developer tools.
+
