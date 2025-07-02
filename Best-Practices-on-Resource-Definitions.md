@@ -2,16 +2,13 @@
 ## 1. Resource Path Naming Conventions
 
 - **Use nouns instead of verbs** in resource paths.  
-  ✅ `/users`, `/orders`  
-  ❌ `/getUser`, `/createOrder`
+   Example : `/users`, `/orders`  instead of `/getUser`, `/createOrder`
 
 - **Use lowercase letters** in resource names.  
-  ✅ `/client-certificates`  
-  ❌ `/ClientCertificates`
+  Example : `/client-certificates` instead of `/ClientCertificates`
 
 - **Use hyphens (`-`)** to separate words in compound resource names.  
-  ✅ `/change-requests`  
-  ❌ `/change_requests`, `/changerequests`
+  Example : `/change-requests` instead of `/change_requests`, `/changerequests`
 
 ---
 
