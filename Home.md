@@ -13,7 +13,7 @@ Welcome to the WSO2 API Manager Developer Guide.
 
 # REST API Best Practices
 ### Introduction to REST APIs
-   Refer [this](https://github.com/wso2/carbon-apimgt/wiki/Introduction-to-REST-APIs) guide for a quick start!
+* Refer [this](https://github.com/wso2/carbon-apimgt/wiki/Introduction-to-REST-APIs) guide for a quick start!
 
 ### Product REST APIs
 
